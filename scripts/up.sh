@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-MODELS="qwen2.5-coder:7b qwen2.5:7b nomic-embed-text"
+MODELS="qwen2.5-coder:3b qwen2.5:3b nomic-embed-text"
 PORTS="3000 3001 3002 4000 8000 8080 9090 15432"
 
 ok()   { printf '\033[32m✓\033[0m %s\n' "$*"; }
