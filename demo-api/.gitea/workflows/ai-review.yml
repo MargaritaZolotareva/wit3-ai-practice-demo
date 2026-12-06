@@ -10,7 +10,7 @@ jobs:
     env:
       GITEA_API: http://gitea:3000/api/v1
       LITELLM_URL: http://litellm:4000
-      MODEL: local-coder
+      MODEL: local-coder-fast
       REPO: ${{ github.repository }}
       PR: ${{ github.event.pull_request.number }}
       GITEA_TOKEN: ${{ secrets.GITHUB_TOKEN }}

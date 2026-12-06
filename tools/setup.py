@@ -92,7 +92,7 @@ def smoke():
     """Один запрос ключом менти: клиент → LiteLLM → Ollama → трейс в Langfuse."""
     r = httpx.post(f"{LITELLM}/v1/chat/completions", timeout=300,
                    headers={"Authorization": f"Bearer {E['LITELLM_USER_KEY']}"},
-                   json={"model": "local-coder", "messages": [{"role": "user", "content": "Ответь одним словом: работает?"}]})
+                   json={"model": "local-coder-fast", "messages": [{"role": "user", "content": "Ответь одним словом: работает?"}]})
     if r.is_error:
         sys.exit(f"✗ запрос к модели через LiteLLM: {r.text}")
     print("✓ модель отвечает через LiteLLM:", r.json()["choices"][0]["message"]["content"].strip())
