@@ -75,7 +75,7 @@ async def prom():
 
 @app.get("/products")
 async def products(page: int = 1, size: int = 10):
-    offset = page * size
+    offset = (page - 1) * size
     return q("SELECT id, name, price, stock FROM products ORDER BY id LIMIT %s OFFSET %s", (size, offset))
 
 
