@@ -86,6 +86,16 @@ async def search(name: str):
     except Exception:
         return []
 
+@app.get("/products/{product_id}")
+async def get_product(product_id: int):
+    product = q(
+        "SELECT id, name, price, stock FROM products WHERE id = %s",
+        (product_id,)
+    )
+    if not product:
+        raise HTTPException(404, "Product not found")
+
+    return product[0]
 
 @app.get("/products/{product_id}/reviews")
 async def reviews(product_id: int):
